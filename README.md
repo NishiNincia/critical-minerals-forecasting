@@ -18,8 +18,9 @@ The project explores image classification using a Convolutional Neural Network (
 - Python
 - Deep Learning
 - Convolutional Neural Networks (CNN)
-- [Add your framework: TensorFlow / Keras / PyTorch]
-- [Add your development environment: Jupyter Notebook / Google Colab]
+- TensorFlow
+- Keras
+- Google Colab
 
 ## ⚙️ Project Workflow
 
@@ -30,20 +31,7 @@ The project explores image classification using a Convolutional Neural Network (
 5. **Prediction:** Classify unseen images as either Dog or Cat.
 6. **Evaluation:** Assess model performance using appropriate evaluation metrics.
 
-## 📂 Project Structure
 
-```text
-Dog-Cat-Image-Classifier/
-│
-├── dataset/              # Dataset (not included)
-├── notebooks/            # Model development notebook
-├── models/               # Saved model (if applicable)
-├── results/              # Prediction samples or evaluation results
-├── requirements.txt      # Project dependencies
-└── README.md
-```
-
-*The structure above is a suggested organization; adjust it to match the files in your repository.*
 
 ## 🚀 Getting Started
 
@@ -63,16 +51,6 @@ pip install -r requirements.txt
 ### 3. Run the project
 
 Open the Jupyter Notebook in the `notebooks/` directory and execute the cells to train or test the classifier.
-
-## 📊 Results
-
-Add your actual model evaluation results here:
-
-- Training Accuracy: [Add value]
-- Validation Accuracy: [Add value]
-- Test Accuracy: [Add value]
-
-Include sample predictions or screenshots to demonstrate the classifier's performance.
 
 ## 🔮 Future Improvements
 
