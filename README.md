@@ -1,70 +1,85 @@
-# 🐶🐱 Dog vs Cat Image Classifier
+# Dog-Cat Image Classifier
+
+A binary image classification project built using **TensorFlow and Keras** to distinguish between images of dogs and cats. The project implements a custom Convolutional Neural Network (CNN) with image preprocessing and data augmentation.
 
 ## Overview
 
-Dog vs Cat Image Classifier is a deep learning project that classifies images into two categories: **Dogs** and **Cats**.
+This project explores deep learning for image classification by training a CNN to recognize whether an input image belongs to the **Dog** or **Cat** class.
 
-The project explores image classification using a Convolutional Neural Network (CNN), enabling a model to learn visual patterns and distinguish between the two animal categories.
+The workflow includes dataset preparation, image cleaning, preprocessing, data augmentation, CNN model development, and model training.
 
-## 🎯 Objectives
+## Dataset
 
-- Understand the fundamentals of image classification.
-- Build and train a CNN-based classification model.
-- Explore image preprocessing and model evaluation.
-- Predict whether an input image contains a dog or a cat.
+- **Source:** [Dog and Cat Classification Dataset – Kaggle](https://www.kaggle.com/datasets/bhavikjikadara/dog-and-cat-classification-dataset)
+- **Dataset structure:** `PetImages/Dog` and `PetImages/Cat`
+- **Images detected before cleaning:** 24,998
+- **Training split:** 80%
+- **Validation split:** 20%
 
-## 🛠️ Technologies Used
+The notebook removes corrupted or unsupported images before loading the dataset.
+
+## Model Architecture
+
+A custom Sequential CNN is implemented using TensorFlow/Keras.
+
+| Layer | Configuration |
+|---|---|
+| Data augmentation | Random horizontal flip, rotation and zoom |
+| Convolution 1 | 32 filters, 3 × 3, ReLU |
+| Max Pooling | 2 × 2 |
+| Convolution 2 | 64 filters, 3 × 3, ReLU |
+| Max Pooling | 2 × 2 |
+| Convolution 3 | 128 filters, 3 × 3, ReLU |
+| Max Pooling | 2 × 2 |
+| Flatten | Feature vector |
+| Dense | 128 units, ReLU |
+| Output | 1 unit, sigmoid |
+
+## Preprocessing and Training
+
+- Resizes images to **128 × 128 pixels**
+- Normalizes pixel values to the range 0–1
+- Applies random flipping, rotation and zoom for augmentation
+- Uses a batch size of 32
+- Uses the Adam optimizer
+- Uses binary cross-entropy loss
+- Tracks accuracy during training
+
+## Tech Stack
 
 - Python
-- Deep Learning
-- Convolutional Neural Networks (CNN)
 - TensorFlow
 - Keras
+- NumPy
+- Matplotlib
 - Google Colab
+- Kaggle Dataset
 
-## ⚙️ Project Workflow
+## Run the Project
 
-1. **Dataset Preparation:** Load and organize dog and cat images.
-2. **Image Preprocessing:** Prepare images in the required format and dimensions.
-3. **Model Development:** Build a CNN for binary image classification.
-4. **Model Training:** Train the model using labeled images.
-5. **Prediction:** Classify unseen images as either Dog or Cat.
-6. **Evaluation:** Assess model performance using appropriate evaluation metrics.
+1. Open the notebook in Google Colab.
+2. Download the dataset from Kaggle.
+3. Configure Kaggle authentication using Colab Secrets or another secure method.
+4. Run the notebook cells in sequence to clean the images, prepare the datasets, build the CNN and train the model.
 
+## Repository Contents
 
-
-## 🚀 Getting Started
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/NishiNincia/Dog-Cat-Image-Classifier.git
-cd Dog-Cat-Image-Classifier
+```text
+dog-cat-classifier/
+├── dog_catClassifier.ipynb
+├── README.md
+└── requirements.txt
 ```
 
-### 2. Install dependencies
+*The structure above is the recommended repository layout; include only files that are actually present.*
 
-```bash
-pip install -r requirements.txt
-```
+## Future Improvements
 
-### 3. Run the project
-
-Open the Jupyter Notebook in the `notebooks/` directory and execute the cells to train or test the classifier.
-
-## 🔮 Future Improvements
-
-- Improve classification accuracy through model tuning.
-- Apply data augmentation to improve generalization.
+- Evaluate performance on a separate test dataset.
+- Add precision, recall, F1-score and a confusion matrix.
 - Experiment with transfer learning architectures.
-- Build a simple web interface for image uploads and predictions.
+- Build a simple interface for image upload and prediction.
 
-## 👩‍💻 Author
+## Project Goal
 
-**Nishi Nincia**
-
-GitHub: [NishiNincia](https://github.com/NishiNincia)
-
----
-
-*This project was developed as a hands-on exploration of deep learning and computer vision concepts.*
+To understand and implement an end-to-end CNN-based image classification workflow, from image preprocessing to model training and inference.
